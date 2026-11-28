@@ -13,15 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         php:
-          - 7.2
-          - 7.3
-          - 7.4
-          - 8.0
-          - 8.1
-          - 8.2
-          - 8.3
-          - 8.4
-          - 8.5
+          - '8.3'
+          - '8.4'
+          - '8.5'
 
     steps:
     - uses: actions/checkout@v2
@@ -46,14 +40,14 @@ jobs:
       run: composer ci
 
     - name: Setup PHP for coverage
-      if: matrix.php == 7.4
+      if: matrix.php == '8.3'
       uses: shivammathur/setup-php@v2
       with:
         php-version: ${{ matrix.php }}
         coverage: xdebug
 
     - name: Generate coverage
-      if: matrix.php == 7.4
+      if: matrix.php == '8.3'
       run: vendor/bin/phpunit --coverage-clover coverage.xml
 
     - name: Upload code coverage

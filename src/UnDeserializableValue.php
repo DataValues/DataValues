@@ -77,7 +77,7 @@ class UnDeserializableValue extends DataValueObject {
 	 * @param string $value
 	 */
 	public function unserialize( $value ) {
-		list( $type, $data, $error ) = unserialize( $value );
+		[ $type, $data, $error ] = unserialize( $value );
 		$this->__construct( $data, $type, $error );
 	}
 
